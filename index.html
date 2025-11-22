@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<title>日语单词小游戏</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 50px;
+        background: #fdf5e6;
+    }
+    #word {
+        font-size: 40px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .option {
+        display: block;
+        margin: 10px auto;
+        padding: 10px 20px;
+        width: 200px;
+        border: 2px solid #666;
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+        font-size: 20px;
+    }
+    #result {
+        margin-top: 30px;
+        font-size: 26px;
+        height: 40px;
+    }
+</style>
+</head>
+<body>
+
+<h1>日语单词小游戏</h1>
+<div id="word"></div>
+<div id="options"></div>
+<div id="result"></div>
+
+<script>
+// 单词数据
+const words = [
+    { jp: "お金", kana: "おかね", cn: "钱" },
+    { jp: "母", kana: "はは", cn: "妈妈" }
+];
+
+// 随机出题
+function newQuestion() {
+    const word = words[Math.floor(Math.random() * words.length)];
+    document.getElementById("word").innerHTML = `${word.jp}（${word.kana}）`;
+
+    // 生成选项
+    let options = [word.cn];
+
+    // 随机加入其他错误选项
+    while (options.length < 3) {
+        let other = words[Math.floor(Math.random() * words.length)].cn;
+        if (!options.includes(other)) options.push(other);
+    }
+
+    // 打乱顺序
+    options.sort(() => Math.random() - 0.5);
+
+    // 显示按钮
+    document.getElementById("options").innerHTML = "";
+    options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.className = "option";
+        btn.innerText = opt;
+        btn.onclick = () => {
+            if (opt === word.cn) {
+                document.getElementById("result").innerHTML = "✔ 正确！";
+            } else {
+                document.getElementById("result").innerHTML = "✘ 再试一次！";
+            }
+            setTimeout(newQuestion, 1000);
+        };
+        document.getElementById("options").appendChild(btn);
+    });
+}
+
+// 初始化
+newQuestion();
+</script>
+
+</body>
+</html>
